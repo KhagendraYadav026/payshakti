@@ -17,7 +17,7 @@ import type {
 
 export const TOKEN_STORAGE_KEY = "payshakti_token";
 export const API_BASE_STORAGE_KEY = "payshakti_api_base";
-const DEFAULT_NATIVE_API_BASE = "http://10.247.233.69:3000";
+const DEFAULT_NATIVE_API_BASE = "https://asushypernova.tail6a634b.ts.net";
 
 function isCapacitorNative(): boolean {
   if (typeof window === "undefined") return false;

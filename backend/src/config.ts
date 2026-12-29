@@ -172,6 +172,10 @@ export const config = {
   // Razorpay live/test payment gateway
   razorpayKeyId: (process.env.RAZORPAY_KEY_ID || "").trim(),
   razorpayKeySecret: (process.env.RAZORPAY_KEY_SECRET || "").trim(),
+  // Payment QR payload shown on pending deposit orders (replace with bank/merchant UPI URI when ready)
+  paymentQrValue: (
+    process.env.PAYMENT_QR_VALUE || "HELLO THIS IS DEMO FOR PAYMENT"
+  ).trim(),
   // Crypto deposit verification (public receive addresses ONLY — never private keys!)
   cryptoMode: resolveCryptoMode(process.env.CRYPTO_MODE),
   cryptoReceiveEvm: (process.env.CRYPTO_RECEIVE_EVM || "").trim(),

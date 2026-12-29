@@ -24,6 +24,7 @@ interface AuthContextValue {
   loading: boolean;
   unreadCount: number;
   appMode: "sandbox" | "razorpay";
+  paymentQrValue: string;
   otpChannel: "dev" | "sms" | "whatsapp";
   smsProvider: string;
   refreshAppConfig: () => Promise<void>;
@@ -42,6 +43,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState<boolean>(() => Boolean(getStoredToken()));
   const [unreadCount, setUnreadCount] = useState<number>(0);
   const [appMode, setAppMode] = useState<"sandbox" | "razorpay">("sandbox");
+  const [paymentQrValue, setPaymentQrValue] = useState<string>(
+    "HELLO THIS IS DEMO FOR PAYMENT"
+  );
   const [otpChannel, setOtpChannel] = useState<"dev" | "sms" | "whatsapp">("dev");
   const [smsProvider, setSmsProvider] = useState<string>("dev");
   const [toasts, setToasts] = useState<ToastItem[]>([]);
@@ -53,6 +57,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setAppMode("razorpay");
       } else {
         setAppMode("sandbox");
+      }
+      if (typeof h.paymentQrValue === "string" && h.paymentQrValue.trim()) {
+        setPaymentQrValue(h.paymentQrValue.trim());
       }
       if (h.otpChannel === "whatsapp" || h.otpChannel === "sms" || h.otpChannel === "dev") {
         setOtpChannel(h.otpChannel);
@@ -161,6 +168,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       loading,
       unreadCount,
       appMode,
+      paymentQrValue,
       otpChannel,
       smsProvider,
       refreshAppConfig,
@@ -176,6 +184,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       loading,
       unreadCount,
       appMode,
+      paymentQrValue,
       otpChannel,
       smsProvider,
       refreshAppConfig,

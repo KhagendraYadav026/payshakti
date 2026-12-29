@@ -69,6 +69,7 @@ app.get("/api/health", (_req: Request, res: Response) => {
     service: "payshakti-backend",
     mode: config.paymentMode,
     paymentMode: config.paymentMode,
+    paymentQrValue: config.paymentQrValue,
     razorpayConfigured: isRazorpayConfigured(),
     razorpayKeyId: isRazorpayConfigured() ? config.razorpayKeyId : null,
     smsProvider: config.smsProvider,

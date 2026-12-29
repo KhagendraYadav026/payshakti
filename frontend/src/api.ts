@@ -218,6 +218,7 @@ export const api = {
       name: string;
       mode?: "sandbox" | "razorpay";
       paymentMode?: "sandbox" | "razorpay";
+      paymentQrValue?: string;
       razorpayConfigured?: boolean;
       razorpayKeyId?: string | null;
       smsProvider?: string;

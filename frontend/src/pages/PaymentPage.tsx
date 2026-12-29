@@ -17,6 +17,7 @@ import {
   Wallet as WalletIcon,
   XCircle,
 } from "lucide-react";
+import { QRCodeSVG } from "qrcode.react";
 import { api, ApiError, formatDate, formatINR } from "../api";
 import { useAuth, useToast } from "../context/AuthContext";
 import type { Order, OrderMethod, OrderStatus, OrderType, Wallet } from "../types";
@@ -68,7 +69,7 @@ interface OrderExtended extends Order {
 }
 
 export function PaymentPage({ initialAction, onActionConsumed }: PaymentPageProps) {
-  const { user, refreshUser } = useAuth();
+  const { user, refreshUser, paymentQrValue } = useAuth();
   const { showToast } = useToast();
 
   const [orders, setOrders] = useState<OrderExtended[]>([]);
@@ -947,6 +948,49 @@ export function PaymentPage({ initialAction, onActionConsumed }: PaymentPageProp
                 </div>
               )}
             </div>
+
+            {/* Payment QR Code (Pending Deposit Orders) */}
+            {selectedOrder.status === "pending" &&
+              selectedOrder.type === "deposit" && (
+                <div className="flex flex-col items-center gap-3 rounded-2xl border border-[#f3e4d4] bg-white p-4 text-center shadow-xs">
+                  <div>
+                    <p className="text-xs font-extrabold text-[#4b2a16]">
+                      Scan QR to Pay {formatINR(selectedOrder.amountPaise)}
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-[#8b6b58]">
+                      Scan using any UPI / QR scanner app
+                    </p>
+                  </div>
+
+                  <div className="rounded-2xl border border-[#f3e4d4] bg-white p-3">
+                    <QRCodeSVG
+                      value={paymentQrValue}
+                      size={180}
+                      bgColor="#ffffff"
+                      fgColor="#4b2a16"
+                      level="M"
+                    />
+                  </div>
+
+                  <div className="w-full space-y-1.5">
+                    <p className="break-words rounded-xl bg-[#fff7ed] px-3 py-2 font-mono text-[11px] font-semibold text-[#4b2a16]">
+                      {paymentQrValue}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => void copyText("qr", paymentQrValue, "QR text")}
+                      className="inline-flex items-center gap-1 rounded-xl border border-[#f3e4d4] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#8b6b58] transition hover:border-[#fb923c] hover:text-[#4b2a16]"
+                    >
+                      {copiedKey === "qr" ? (
+                        <Check className="h-3 w-3 text-[#0f8f5f]" />
+                      ) : (
+                        <Copy className="h-3 w-3" />
+                      )}
+                      <span>{copiedKey === "qr" ? "Copied" : "Copy QR Text"}</span>
+                    </button>
+                  </div>
+                </div>
+              )}
 
             {/* Pending Actions */}
             {selectedOrder.status === "pending" && (

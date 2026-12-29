@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">PayShakti</string>
+    <string name="title_activity_main">PayShakti</string>
+    <string name="package_name">com.payshakti.app</string>
+    <string name="custom_url_scheme">com.payshakti.app</string>
+</resources>

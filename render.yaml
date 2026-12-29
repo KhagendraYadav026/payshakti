@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: payshakti
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3000"
+      - key: HOST
+        value: "0.0.0.0"
+      - key: DATABASE_PATH
+        value: /data/payshakti.sqlite
+      - key: TOKEN_SECRET
+        generateValue: true
+      - key: SMS_PROVIDER
+        value: dev
+      - key: PAYMENT_MODE
+        value: sandbox
+      - key: CRYPTO_MODE
+        value: testnet
+      - key: CRYPTO_INR_RATE
+        value: "85"
+      # Optional secrets — set in Render Dashboard (never commit real keys!)
+      - key: WHATSAPP_ACCESS_TOKEN
+        sync: false
+      - key: WHATSAPP_PHONE_NUMBER_ID
+        sync: false
+      - key: CRYPTO_RECEIVE_EVM
+        sync: false
+      - key: CRYPTO_RECEIVE_TRON
+        sync: false

@@ -178,7 +178,7 @@ function seedInitialData(): void {
       id: "add_wallet",
       title: "Add a payout account",
       description:
-        "Link a UPI ID, bank account, or mobile wallet to enable sandbox payouts.",
+        "Link a UPI ID, bank account, or mobile wallet to enable payouts.",
       reward_points: 50,
       bonus_paise: 0,
       action_type: "add_wallet",
@@ -187,9 +187,9 @@ function seedInitialData(): void {
     },
     {
       id: "first_deposit",
-      title: "Complete first sandbox deposit",
+      title: "Complete first deposit",
       description:
-        "Submit a sandbox deposit with UTR and settle it to unlock a ₹50 bonus.",
+        "Submit a deposit with UTR and settle it to unlock a ₹50 bonus.",
       reward_points: 100,
       bonus_paise: 5000,
       action_type: "first_deposit",
@@ -249,9 +249,9 @@ function seedInitialData(): void {
   const now = new Date().toISOString();
   const seedNotices = [
     {
-      id: "notice_sandbox_mode",
-      title: "Sandbox Ledger Mode Active",
-      body: "PayShakti runs in Sandbox Ledger Mode. Deposits, payouts, and UTR settlements update your in-app ledger without moving real bank funds.",
+      id: "notice_welcome",
+      title: "Welcome to PayShakti",
+      body: "Manage your wallet, orders, payout accounts, referrals, and reward points all in one place.",
       category: "system",
       created_at: now,
     },
@@ -275,6 +275,9 @@ function seedInitialData(): void {
     INSERT OR IGNORE INTO notices (id, title, body, category, created_at)
     VALUES (?, ?, ?, ?, ?)
   `);
+
+  // Remove legacy sandbox mode notice from existing databases
+  db.prepare("DELETE FROM notices WHERE id = 'notice_sandbox_mode'").run();
 
   for (const notice of seedNotices) {
     insertNotice.run(

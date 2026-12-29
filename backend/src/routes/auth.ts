@@ -258,7 +258,7 @@ authRouter.post(
           createUserMessage(
             userId,
             "Welcome to PayShakti",
-            "Your sandbox wallet is ready. Claim your ₹100 newcomer reward from the Home dashboard.",
+            "Your PayShakti wallet is ready. Claim your ₹100 newcomer reward from the Home dashboard.",
             "welcome"
           );
 

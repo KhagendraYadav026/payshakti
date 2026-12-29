@@ -194,7 +194,7 @@ export function StatsPage() {
   };
 
   const handleShareInvite = async () => {
-    const shareText = `Join PayShakti Sandbox Wallet using my invite code ${inviteCode}: ${shareUrl}`;
+    const shareText = `Join PayShakti using my invite code ${inviteCode}: ${shareUrl}`;
     if (typeof navigator.share === "function") {
       try {
         await navigator.share({
@@ -315,7 +315,7 @@ export function StatsPage() {
                       {formatINR(depositPaise)}
                     </p>
                     <p className="mt-0.5 text-[10.5px] text-[#8b6b58]">
-                      Sandbox credits
+                      Completed credits
                     </p>
                   </Card>
 

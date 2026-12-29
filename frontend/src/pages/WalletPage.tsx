@@ -298,7 +298,7 @@ export function WalletPage(_props: WalletPageProps) {
             <EmptyState
               icon={<WalletIcon className="h-5 w-5" />}
               title="No payout accounts saved"
-              description="Add a UPI ID, bank account, or wallet label to use when creating sandbox payout orders."
+              description="Add a UPI ID, bank account, or wallet label to use when creating payout orders."
               action={
                 <Button
                   size="sm"

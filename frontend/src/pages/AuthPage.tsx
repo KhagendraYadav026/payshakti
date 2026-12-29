@@ -208,15 +208,15 @@ export function AuthPage({ initialInviteCode, onSuccess }: AuthPageProps) {
               <div>
                 <h1 className="text-xl font-extrabold tracking-tight">PayShakti</h1>
                 <p className="text-xs text-white/85">
-                  {appMode === "razorpay"
-                    ? "Verified Digital Wallet & Payments"
-                    : "Wallet & Payment Demo Ledger"}
+                  Smart Digital Wallet &amp; Payments
                 </p>
               </div>
             </div>
-            <span className="rounded-full border border-white/30 bg-white/15 px-2.5 py-1 text-[10px] font-bold tracking-wide text-white">
-              {appMode === "razorpay" ? "Live Mode" : "Sandbox Mode"}
-            </span>
+            {appMode === "razorpay" && (
+              <span className="rounded-full border border-white/30 bg-white/15 px-2.5 py-1 text-[10px] font-bold tracking-wide text-white">
+                Live Mode
+              </span>
+            )}
           </div>
 
           <p className="relative z-10 mt-4 text-xs leading-relaxed text-white/90">
@@ -412,12 +412,6 @@ export function AuthPage({ initialInviteCode, onSuccess }: AuthPageProps) {
               </Button>
             </form>
           </Card>
-
-          <div className="mt-4 rounded-2xl border border-[#f3e4d4] bg-[#fff7ed] px-4 py-3 text-[11px] leading-relaxed text-[#8b6b58]">
-            <strong className="text-[#4b2a16]">Honest Sandbox Notice:</strong> PayShakti
-            uses a simulated INR ledger for testing &amp; tracking. We never ask for bank
-            passwords or third-party wallet logins.
-          </div>
 
           <div className="mt-3 text-center">
             <button

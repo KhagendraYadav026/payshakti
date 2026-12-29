@@ -391,7 +391,7 @@ ordersRouter.post(
 
             createUserMessage(
               req.userId!,
-              "Sandbox Deposit Settled",
+              "Deposit Settled",
               `Order ${order.order_no} for ₹${(
                 order.amount_paise / 100
               ).toFixed(2)} is settled. You earned +${rewardPoints} points!`,
@@ -426,7 +426,7 @@ ordersRouter.post(
 
             createUserMessage(
               req.userId!,
-              "Sandbox Payout Completed",
+              "Payout Completed",
               `Payout order ${order.order_no} for ₹${(
                 order.amount_paise / 100
               ).toFixed(2)} has been marked settled (UTR: ${

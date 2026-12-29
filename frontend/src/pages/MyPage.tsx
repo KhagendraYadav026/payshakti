@@ -82,11 +82,11 @@ if (typeof window !== "undefined") {
 const FAQ_ITEMS = [
   {
     q: "How does Mobile OTP Login work?",
-    a: "Enter your 10-digit Indian mobile number and tap Send OTP. In local development / sandbox mode, a 6-digit Dev OTP banner appears directly on screen with a 1-tap auto-fill button. New numbers are registered automatically.",
+    a: "Enter your 10-digit Indian mobile number and tap Send OTP. New numbers are registered automatically.",
   },
   {
-    q: "How do Sandbox Deposits work?",
-    a: "Open Payment → + New Order → Deposit, pick a quick amount (₹100–₹5,000) or enter a custom INR value, and create the order. Then open the order card, enter any sample UTR/reference, and tap Confirm & Settle (Sandbox) to credit your available balance and earn reward points.",
+    q: "How do Deposits work?",
+    a: "Open Payment → + New Order → Deposit, pick a quick amount (₹100–₹5,000) or enter a custom INR value, and create the order. Then open the order card, enter your UTR/reference, and tap Confirm & Settle to credit your available balance and earn reward points.",
   },
   {
     q: "How do Payouts & Frozen Balance work?",
@@ -548,7 +548,7 @@ export function MyPage({ initialSection, onSectionConsumed }: MyPageProps) {
                 {
                   id: "support" as MySection,
                   label: "Support Tickets",
-                  desc: "Submit & track sandbox help requests",
+                  desc: "Submit & track help requests",
                   Icon: LifeBuoy,
                 },
               ].map(({ id, label, desc, Icon, badge }) => (
@@ -593,7 +593,7 @@ export function MyPage({ initialSection, onSectionConsumed }: MyPageProps) {
                       Privacy &amp; Terms
                     </p>
                     <p className="truncate text-[11px] text-[#8b6b58]">
-                      Local sandbox mode &amp; zero-credential policy
+                      Account data &amp; privacy policy
                     </p>
                   </div>
                 </div>
@@ -677,7 +677,7 @@ export function MyPage({ initialSection, onSectionConsumed }: MyPageProps) {
                 label="Registered Mobile"
                 value={user?.phone ? `+91 ${user.phone}` : ""}
                 disabled
-                hint="Mobile numbers cannot be changed in sandbox mode."
+                hint="Registered mobile number cannot be changed."
               />
               <div className="flex items-center gap-2">
                 <Button
@@ -717,7 +717,7 @@ export function MyPage({ initialSection, onSectionConsumed }: MyPageProps) {
                   </Badge>
                 </div>
                 <p className="mt-1 text-xs leading-relaxed text-[#8b6b58]">
-                  When enabled, every sandbox payout order requires your 6-digit
+                  When enabled, every payout order requires your 6-digit
                   Security PIN before funds are moved to Frozen Balance.
                 </p>
               </div>
@@ -981,7 +981,7 @@ export function MyPage({ initialSection, onSectionConsumed }: MyPageProps) {
                 <EmptyState
                   icon={<LifeBuoy className="h-5 w-5" />}
                   title="No support tickets yet"
-                  description="Any sandbox support requests you submit will appear here with their status."
+                  description="Any support requests you submit will appear here with their status."
                 />
               ) : (
                 tickets.map((t) => (
@@ -1037,8 +1037,8 @@ export function MyPage({ initialSection, onSectionConsumed }: MyPageProps) {
       <Modal
         open={privacyOpen}
         onClose={() => setPrivacyOpen(false)}
-        title="Privacy & Sandbox Terms"
-        subtitle="Honest local sandbox architecture"
+        title="Privacy & Terms"
+        subtitle="Account safety & data policy"
       >
         <div className="space-y-3 text-xs leading-relaxed text-[#8b6b58]">
           <p>

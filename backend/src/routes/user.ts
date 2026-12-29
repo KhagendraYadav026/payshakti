@@ -286,7 +286,7 @@ userRouter.post(
         createUserMessage(
           req.userId!,
           "Support Ticket Received",
-          `Your ticket "${parsed.subject}" (${parsed.category}) has been logged under Sandbox Support.`,
+          `Your ticket "${parsed.subject}" (${parsed.category}) has been logged under Support.`,
           "support"
         );
 

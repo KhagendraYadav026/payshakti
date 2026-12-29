@@ -242,7 +242,7 @@ homeRouter.post(
 
         const bonusText =
           task.bonus_paise > 0
-            ? ` and ₹${(task.bonus_paise / 100).toFixed(0)} sandbox credit`
+            ? ` and ₹${(task.bonus_paise / 100).toFixed(0)} bonus credit`
             : "";
         createUserMessage(
           user.id,
@@ -304,7 +304,7 @@ homeRouter.post(
         createUserMessage(
           userId,
           "Newcomer Reward Credited",
-          "₹100.00 sandbox balance and +100 reward points have been added to your account.",
+          "₹100.00 welcome balance and +100 reward points have been added to your account.",
           "reward"
         );
 

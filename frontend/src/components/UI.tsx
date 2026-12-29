@@ -339,7 +339,7 @@ export function PageHeader({
   subtitle,
   leftAction,
   rightAction,
-  showSandboxBadge = true,
+  showSandboxBadge = false,
 }: PageHeaderProps) {
   return (
     <header className="sticky top-0 z-20 border-b border-[#f3e4d4]/80 bg-[#fffaf5]/90 px-4 py-3 backdrop-blur-md safe-top">

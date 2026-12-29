@@ -139,12 +139,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </p>
             </div>
             <div className="mt-0.5 flex items-center gap-1.5">
-              <Badge
-                variant={appMode === "razorpay" ? "success" : "sandbox"}
-                className="px-2 py-0 text-[10px]"
-              >
-                {appMode === "razorpay" ? "Live Mode" : "Sandbox Mode"}
-              </Badge>
+              {appMode === "razorpay" && (
+                <Badge variant="success" className="px-2 py-0 text-[10px]">
+                  Live Mode
+                </Badge>
+              )}
               <span className="text-[11px] text-[#8b6b58]">
                 {activeUser?.phone ? `+91 ${activeUser.phone}` : ""}
               </span>
@@ -354,7 +353,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 Claim {formatINR(newcomerAmount)} + {newcomerPoints} pts
               </h2>
               <p className="mt-0.5 text-xs text-[#8b6b58]">
-                One-time starter sandbox credit to try deposits, payouts &amp; analytics.
+                One-time starter bonus credit to explore deposits, payouts &amp; analytics.
               </p>
             </div>
             <Button
@@ -391,7 +390,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           <EmptyState
             icon={<Trophy className="h-5 w-5" />}
             title="No active tasks"
-            description="Check back later for new sandbox reward milestones."
+            description="Check back later for new reward milestones."
           />
         ) : (
           <div className="space-y-2.5">
@@ -481,7 +480,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           <EmptyState
             icon={<ReceiptText className="h-5 w-5" />}
             title="No orders yet"
-            description="Create a sandbox deposit or payout order to track it right here."
+            description="Create a deposit or payout order to track it right here."
             action={
               <Button size="sm" onClick={() => onNavigate?.("payment", "deposit")}>
                 Make First Deposit

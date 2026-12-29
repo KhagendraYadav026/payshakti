@@ -362,8 +362,8 @@ export function PaymentPage({ initialAction, onActionConsumed }: PaymentPageProp
       showToast(
         settleNow
           ? selectedOrder.type === "deposit"
-            ? "Sandbox deposit settled & credited!"
-            : "Sandbox payout marked completed!"
+            ? "Deposit settled & credited!"
+            : "Payout marked completed!"
           : "Reference UTR submitted for verification.",
         "success"
       );
@@ -407,7 +407,7 @@ export function PaymentPage({ initialAction, onActionConsumed }: PaymentPageProp
     <div className="min-h-full">
       <PageHeader
         title="Payments"
-        subtitle="Create & settle sandbox orders"
+        subtitle="Create & track your orders"
         rightAction={
           <div className="flex items-center gap-1.5">
             <button
@@ -510,7 +510,7 @@ export function PaymentPage({ initialAction, onActionConsumed }: PaymentPageProp
           <EmptyState
             icon={<ReceiptText className="h-5 w-5" />}
             title="No matching orders"
-            description="Create a sandbox deposit to top up your balance or submit a payout request to a saved wallet."
+            description="Create a deposit to top up your balance or submit a payout request to a saved wallet."
             action={
               <Button
                 size="sm"
@@ -563,7 +563,7 @@ export function PaymentPage({ initialAction, onActionConsumed }: PaymentPageProp
                         </div>
 
                         <p className="mt-0.5 truncate text-xs font-semibold text-[#4b2a16]">
-                          {isDeposit ? "Sandbox Deposit" : "Sandbox Payout"}
+                          {isDeposit ? "Deposit" : "Payout"}
                           {order.walletLabel ? ` • ${order.walletLabel}` : ""}
                         </p>
 
@@ -608,7 +608,7 @@ export function PaymentPage({ initialAction, onActionConsumed }: PaymentPageProp
       <Modal
         open={createOpen}
         onClose={() => setCreateOpen(false)}
-        title="New Sandbox Order"
+        title="New Order"
         subtitle={
           user
             ? `Available Balance: ${formatINR(user.balancePaise)}`
@@ -697,7 +697,7 @@ export function PaymentPage({ initialAction, onActionConsumed }: PaymentPageProp
             leftAddon={<span>₹</span>}
             hint={
               orderType === "deposit"
-                ? "Sandbox funds are credited once you settle the order."
+                ? "Funds are credited once the order is settled."
                 : "Amount is reserved in Frozen Balance until settled or cancelled."
             }
           />
@@ -834,7 +834,7 @@ export function PaymentPage({ initialAction, onActionConsumed }: PaymentPageProp
         title={selectedOrder?.orderNo || "Order Details"}
         subtitle={
           selectedOrder
-            ? `${selectedOrder.type === "deposit" ? "Sandbox Deposit" : "Sandbox Payout"} • ${selectedOrder.method.toUpperCase()}`
+            ? `${selectedOrder.type === "deposit" ? "Deposit" : "Payout"} • ${selectedOrder.method.toUpperCase()}`
             : undefined
         }
       >
@@ -953,7 +953,7 @@ export function PaymentPage({ initialAction, onActionConsumed }: PaymentPageProp
               <div className="space-y-3 rounded-2xl border border-[#fb923c]/35 bg-[#fff7ed] p-3.5">
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-xs font-extrabold text-[#4b2a16]">
-                    Submit UTR / Sandbox Reference
+                    Submit UTR / Reference
                   </p>
                   <button
                     type="button"
@@ -991,7 +991,7 @@ export function PaymentPage({ initialAction, onActionConsumed }: PaymentPageProp
                     leftIcon={<CheckCircle2 className="h-4 w-4" />}
                     onClick={() => void handleSubmitReference(true)}
                   >
-                    Confirm &amp; Settle (Sandbox)
+                    Confirm &amp; Settle
                   </Button>
 
                   <Button

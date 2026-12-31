@@ -214,5 +214,10 @@ export const config = {
   tronApiUrl: (process.env.TRON_API_URL || "https://nile.trongrid.io").trim(),
   polygonUsdtContract: (process.env.POLYGON_USDT_CONTRACT || "").trim(),
   bscUsdtContract: (process.env.BSC_USDT_CONTRACT || "").trim(),
+  // Optional AI LLM synthesis (works 100% free via grounded_local RAG + SQL tools if unset!)
+  geminiApiKey: (process.env.GEMINI_API_KEY || "").trim(),
+  geminiModel: (process.env.GEMINI_MODEL || "gemini-2.0-flash").trim(),
+  openaiApiKey: (process.env.OPENAI_API_KEY || "").trim(),
+  openaiModel: (process.env.OPENAI_MODEL || "gpt-4o-mini").trim(),
   corsOrigins: resolveCorsOrigins(process.env.CORS_ORIGINS),
 } as const;

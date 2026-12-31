@@ -12,6 +12,7 @@
     "build": "npm run build:backend && npm run build:frontend",
     "start": "npm run start --prefix backend",
     "test": "node scripts/smoke-test.mjs",
+    "eval:ai": "node scripts/ai-eval.mjs",
     "typecheck": "npm run typecheck --prefix backend && npm run typecheck --prefix frontend"
   },
   "engines": {

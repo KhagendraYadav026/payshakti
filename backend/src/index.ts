@@ -8,6 +8,7 @@ import { config } from "./config.js";
 import "./db.js";
 import { getOtpChannel } from "./services/sms.js";
 import { isRazorpayConfigured } from "./services/payments.js";
+import { aiRouter } from "./routes/ai.js";
 import { authRouter } from "./routes/auth.js";
 import { cryptoRouter } from "./routes/crypto.js";
 import { homeRouter } from "./routes/home.js";
@@ -78,6 +79,7 @@ app.get("/api/health", (_req: Request, res: Response) => {
   });
 });
 
+app.use("/api/ai", aiRouter);
 app.use("/api/auth", authRouter);
 app.use("/api/crypto", cryptoRouter);
 app.use("/api/home", homeRouter);

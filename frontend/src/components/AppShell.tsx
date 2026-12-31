@@ -1,13 +1,15 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   ArrowLeftRight,
   BarChart3,
   Home,
+  Sparkles,
   User,
   Wallet,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import type { TabId } from "../types";
+import { AiAssistantModal } from "./AiAssistantModal";
 
 export interface AppShellProps {
   activeTab: TabId;
@@ -29,11 +31,25 @@ const NAV_ITEMS: Array<{
 
 export function AppShell({ activeTab, onTabChange, children }: AppShellProps) {
   const { unreadCount } = useAuth();
+  const [aiOpen, setAiOpen] = useState(false);
 
   return (
     <div className="min-h-dvh w-full">
       <div className="relative mx-auto flex min-h-dvh w-full max-w-[440px] flex-col bg-[#fffaf5] sm:border-x sm:border-[#f3e4d4] sm:shadow-[0_0_50px_rgba(75,42,22,0.08)]">
         <main className="flex-1 pb-nav-safe">{children}</main>
+
+        {/* Floating AI Assistant Button */}
+        <button
+          type="button"
+          onClick={() => setAiOpen(true)}
+          aria-label="Open PayShakti AI Assistant"
+          className="fixed right-4 bottom-20 z-30 flex items-center gap-1.5 rounded-full bg-gradient-to-br from-[#fb923c] to-[#ea580c] px-3.5 py-2.5 text-xs font-extrabold text-white shadow-lg shadow-[#f97316]/35 transition active:scale-95 sm:right-[calc(50%-204px)]"
+        >
+          <Sparkles className="h-4 w-4" />
+          <span>AI</span>
+        </button>
+
+        <AiAssistantModal open={aiOpen} onClose={() => setAiOpen(false)} />
 
         <nav
           aria-label="Primary navigation"

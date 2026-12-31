@@ -551,4 +551,27 @@ export const api = {
       body: JSON.stringify({ network, txHash }),
     });
   },
+
+  aiStatus() {
+    return request<{
+      ok: boolean;
+      provider: "gemini" | "openai" | "grounded_local";
+      capabilities: string[];
+    }>("/api/ai/status", { method: "GET" });
+  },
+
+  aiChat(message: string) {
+    return request<{
+      ok: boolean;
+      answer: string;
+      provider: "gemini" | "openai" | "grounded_local";
+      toolsUsed: string[];
+      citations: Array<{ id: string; title: string; score: number }>;
+      guardrailTriggered: boolean;
+      latencyMs: number;
+    }>("/api/ai/chat", {
+      method: "POST",
+      body: JSON.stringify({ message }),
+    });
+  },
 };

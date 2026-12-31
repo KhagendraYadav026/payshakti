@@ -3,10 +3,12 @@
   "appName": "PayShakti",
   "webDir": "dist",
   "server": {
-    "androidScheme": "http",
-    "cleartext": true
+    "url": "https://payshakti.onrender.com",
+    "androidScheme": "https",
+    "cleartext": false,
+    "allowNavigation": ["payshakti.onrender.com"]
   },
   "android": {
-    "allowMixedContent": true
+    "allowMixedContent": false
   }
 }

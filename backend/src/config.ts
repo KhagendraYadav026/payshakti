@@ -8,7 +8,8 @@ export type SmsProvider =
   | "twilio"
   | "msg91"
   | "whatsapp_meta"
-  | "whatsapp_twilio";
+  | "whatsapp_twilio"
+  | "email_resend";
 
 export type PaymentMode = "sandbox" | "razorpay";
 export type CryptoMode = "testnet" | "mainnet";
@@ -107,6 +108,7 @@ function resolveSmsProvider(raw: string | undefined): SmsProvider {
     value === "msg91" ||
     value === "whatsapp_meta" ||
     value === "whatsapp_twilio" ||
+    value === "email_resend" ||
     value === "dev"
   ) {
     return value;
@@ -172,6 +174,11 @@ export const config = {
   // MSG91 Indian SMS
   msg91AuthKey: (process.env.MSG91_AUTH_KEY || "").trim(),
   msg91TemplateId: (process.env.MSG91_TEMPLATE_ID || "").trim(),
+  // Resend Email OTP (free 3,000 emails/month, zero WhatsApp/Facebook needed)
+  resendApiKey: (process.env.RESEND_API_KEY || "").trim(),
+  emailFrom: (
+    process.env.EMAIL_FROM || "PayShakti <onboarding@resend.dev>"
+  ).trim(),
   // Razorpay live/test payment gateway
   razorpayKeyId: (process.env.RAZORPAY_KEY_ID || "").trim(),
   razorpayKeySecret: (process.env.RAZORPAY_KEY_SECRET || "").trim(),

@@ -32,6 +32,7 @@ const SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 const sendOtpSchema = z.object({
   phone: z.string().trim().min(6).max(24),
   purpose: z.enum(["login", "register", "reset"]),
+  email: z.string().trim().email("Enter a valid email address").optional(),
 });
 
 const loginOtpSchema = z.object({
@@ -200,7 +201,7 @@ authRouter.post(
         .run(phone, purpose, codeHash, expiresAt, now.toISOString());
 
       try {
-        const smsResult = await sendOtpSms(phone, otp, purpose);
+        const smsResult = await sendOtpSms(phone, otp, purpose, parsed.email);
         res.json({
           ok: true,
           phone,

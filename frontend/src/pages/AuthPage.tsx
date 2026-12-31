@@ -3,6 +3,7 @@ import {
   ArrowRight,
   KeyRound,
   Lock,
+  Mail,
   Phone,
   ShieldCheck,
   Sparkles,
@@ -43,6 +44,7 @@ export function AuthPage({ initialInviteCode, onSuccess }: AuthPageProps) {
     initialInviteCode ? "register" : "otp"
   );
   const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
   const [otp, setOtp] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
@@ -80,16 +82,28 @@ export function AuthPage({ initialInviteCode, onSuccess }: AuthPageProps) {
       return;
     }
 
+    if (otpChannel === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setFormError("Enter a valid email address to receive your OTP.");
+      return;
+    }
+
     setFormError(null);
     setSendingOtp(true);
     try {
       const purpose =
         mode === "register" ? "register" : mode === "forgot" ? "reset" : "login";
-      const res = await api.sendOtp(cleanPhone, purpose);
+      const res = await api.sendOtp(
+        cleanPhone,
+        purpose,
+        otpChannel === "email" ? email.trim() : undefined
+      );
       setCooldown(res.cooldownSeconds ?? 30);
       if (res.devOtp) {
         setDevOtp(res.devOtp);
         showToast(`Dev OTP generated: ${res.devOtp}`, "info");
+      } else if (res.channel === "email") {
+        setDevOtp(null);
+        showToast(`OTP sent to ${email.trim()}. Check your inbox!`, "success");
       } else if (res.channel === "whatsapp") {
         setDevOtp(null);
         showToast(`OTP sent to your WhatsApp (${cleanPhone}).`, "success");
@@ -220,9 +234,11 @@ export function AuthPage({ initialInviteCode, onSuccess }: AuthPageProps) {
           </div>
 
           <p className="relative z-10 mt-4 text-xs leading-relaxed text-white/90">
-            {otpChannel === "whatsapp"
-              ? "Sign in securely with a 6-digit OTP sent directly to your registered WhatsApp number."
-              : "Sign in with mobile OTP or password to manage deposits, payout accounts, analytics, and rewards."}
+            {otpChannel === "email"
+              ? "Sign in securely with a 6-digit OTP sent straight to your email inbox."
+              : otpChannel === "whatsapp"
+                ? "Sign in securely with a 6-digit OTP sent directly to your registered WhatsApp number."
+                : "Sign in with mobile OTP or password to manage deposits, payout accounts, analytics, and rewards."}
           </p>
         </div>
 
@@ -301,13 +317,29 @@ export function AuthPage({ initialInviteCode, onSuccess }: AuthPageProps) {
                     >
                       {cooldown > 0
                         ? `Resend ${cooldown}s`
-                        : otpChannel === "whatsapp"
-                          ? "WhatsApp OTP"
-                          : "Send OTP"}
+                        : otpChannel === "email"
+                          ? "Email OTP"
+                          : otpChannel === "whatsapp"
+                            ? "WhatsApp OTP"
+                            : "Send OTP"}
                     </Button>
                   )
                 }
               />
+
+              {/* Email Input (shown when backend uses Email OTP) */}
+              {needsOtp && otpChannel === "email" && (
+                <Input
+                  label="Email Address (for OTP)"
+                  type="email"
+                  autoComplete="email"
+                  placeholder="you@example.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  leftAddon={<Mail className="h-3.5 w-3.5 text-[#f97316]" />}
+                  hint="We send your 6-digit verification code to this inbox."
+                />
+              )}
 
               {/* DEV MODE OTP Card */}
               {needsOtp && devOtp && (

@@ -1,7 +1,7 @@
 import { config, type SmsProvider } from "../config.js";
 
 export type OtpPurpose = "login" | "register" | "reset";
-export type OtpChannel = "dev" | "sms" | "whatsapp";
+export type OtpChannel = "dev" | "sms" | "whatsapp" | "email";
 
 export interface SendOtpResult {
   provider: SmsProvider;
@@ -10,6 +10,9 @@ export interface SendOtpResult {
 }
 
 export function getOtpChannel(provider: SmsProvider = config.smsProvider): OtpChannel {
+  if (provider === "email_resend") {
+    return "email";
+  }
   if (provider === "whatsapp_meta" || provider === "whatsapp_twilio") {
     return "whatsapp";
   }
@@ -32,13 +35,62 @@ function ensureWhatsappPrefix(phone: string): string {
 export async function sendOtpSms(
   phone: string,
   otp: string,
-  purpose: OtpPurpose
+  purpose: OtpPurpose,
+  email?: string
 ): Promise<SendOtpResult> {
   if (config.smsProvider === "dev") {
     console.log(
       `[PayShakti DEV OTP] Phone: ${phone} | Purpose: ${purpose} | OTP: ${otp}`
     );
     return { provider: "dev", channel: "dev", devOtp: otp };
+  }
+
+  if (config.smsProvider === "email_resend") {
+    if (!config.resendApiKey) {
+      throw new Error(
+        "Email OTP selected (SMS_PROVIDER=email_resend), but RESEND_API_KEY is missing in environment variables."
+      );
+    }
+    const recipient = (email || "").trim();
+    if (!recipient || !recipient.includes("@")) {
+      throw new Error("Please enter a valid email address to receive your OTP.");
+    }
+
+    const label =
+      purpose === "register"
+        ? "account registration"
+        : purpose === "reset"
+          ? "password reset"
+          : "login";
+
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${config.resendApiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: config.emailFrom,
+        to: [recipient],
+        subject: `Your PayShakti OTP: ${otp}`,
+        text: `Your PayShakti ${label} OTP for mobile ${phone} is ${otp}. Valid for 5 minutes. Do not share this code with anyone.`,
+        html: `<div style="font-family:system-ui,-apple-system,sans-serif;max-width:420px;margin:0 auto;padding:24px;border:1px solid #f3e4d4;border-radius:16px;background:#fffaf5;">
+          <h2 style="margin:0 0 8px;color:#4b2a16;">PayShakti Verification</h2>
+          <p style="margin:0 0 16px;color:#8b6b58;font-size:14px;">Use this 6-digit OTP to complete your ${label} for <strong>${phone}</strong>:</p>
+          <div style="font-size:32px;font-weight:800;letter-spacing:8px;color:#f97316;background:#ffffff;border:1px solid #f3e4d4;border-radius:12px;padding:14px;text-align:center;">${otp}</div>
+          <p style="margin:16px 0 0;color:#8b6b58;font-size:12px;">Valid for 5 minutes. Never share this code with anyone.</p>
+        </div>`,
+      }),
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text().catch(() => "");
+      throw new Error(
+        `Resend Email API failed (${response.status}): ${errorText || response.statusText}`
+      );
+    }
+
+    return { provider: "email_resend", channel: "email" };
   }
 
   if (config.smsProvider === "whatsapp_meta") {

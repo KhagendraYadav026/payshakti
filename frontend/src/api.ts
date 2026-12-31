@@ -222,18 +222,18 @@ export const api = {
       razorpayConfigured?: boolean;
       razorpayKeyId?: string | null;
       smsProvider?: string;
-      otpChannel?: "dev" | "sms" | "whatsapp";
+      otpChannel?: "dev" | "sms" | "whatsapp" | "email";
       env?: string;
       timestamp?: string;
     }>("/api/health", { method: "GET" }, false);
   },
 
-  sendOtp(phone: string, purpose: OtpPurpose | string = "login") {
+  sendOtp(phone: string, purpose: OtpPurpose | string = "login", email?: string) {
     return request<{
       ok: boolean;
       devOtp?: string;
       provider?: string;
-      channel?: "dev" | "sms" | "whatsapp";
+      channel?: "dev" | "sms" | "whatsapp" | "email";
       cooldownSeconds?: number;
       expiresInSeconds?: number;
       message?: string;
@@ -241,7 +241,7 @@ export const api = {
       "/api/auth/send-otp",
       {
         method: "POST",
-        body: JSON.stringify({ phone, purpose }),
+        body: JSON.stringify(email ? { phone, purpose, email } : { phone, purpose }),
       },
       false
     );

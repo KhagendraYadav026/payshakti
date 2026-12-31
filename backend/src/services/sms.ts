@@ -1,3 +1,4 @@
+import nodemailer from "nodemailer";
 import { config, type SmsProvider } from "../config.js";
 import { HttpError } from "../security.js";
 
@@ -11,7 +12,7 @@ export interface SendOtpResult {
 }
 
 export function getOtpChannel(provider: SmsProvider = config.smsProvider): OtpChannel {
-  if (provider === "email_resend") {
+  if (provider === "email_resend" || provider === "email_smtp") {
     return "email";
   }
   if (provider === "whatsapp_meta" || provider === "whatsapp_twilio") {
@@ -105,6 +106,66 @@ export async function sendOtpSms(
     }
 
     return { provider: "email_resend", channel: "email" };
+  }
+
+  if (config.smsProvider === "email_smtp") {
+    if (!config.smtpUser || !config.smtpPass) {
+      throw new HttpError(
+        503,
+        "SMTP Email OTP is not configured yet: SMTP_USER or SMTP_PASS is missing in Render Environment."
+      );
+    }
+    const recipient = (email || "").trim();
+    if (!recipient || !recipient.includes("@")) {
+      throw new HttpError(
+        400,
+        "Please enter a valid email address to receive your OTP."
+      );
+    }
+
+    const label =
+      purpose === "register"
+        ? "account registration"
+        : purpose === "reset"
+          ? "password reset"
+          : "login";
+
+    const transporter = nodemailer.createTransport({
+      host: config.smtpHost,
+      port: config.smtpPort,
+      secure: config.smtpSecure,
+      auth: {
+        user: config.smtpUser,
+        pass: config.smtpPass,
+      },
+    });
+
+    const fromHeader =
+      config.emailFrom && !config.emailFrom.includes("onboarding@resend.dev")
+        ? config.emailFrom
+        : `PayShakti <${config.smtpUser}>`;
+
+    try {
+      await transporter.sendMail({
+        from: fromHeader,
+        to: recipient,
+        subject: `Your PayShakti OTP: ${otp}`,
+        text: `Your PayShakti ${label} OTP for mobile ${phone} is ${otp}. Valid for 5 minutes. Do not share this code with anyone.`,
+        html: `<div style="font-family:system-ui,-apple-system,sans-serif;max-width:420px;margin:0 auto;padding:24px;border:1px solid #f3e4d4;border-radius:16px;background:#fffaf5;">
+          <h2 style="margin:0 0 8px;color:#4b2a16;">PayShakti Verification</h2>
+          <p style="margin:0 0 16px;color:#8b6b58;font-size:14px;">Use this 6-digit OTP to complete your ${label} for <strong>${phone}</strong>:</p>
+          <div style="font-size:32px;font-weight:800;letter-spacing:8px;color:#f97316;background:#ffffff;border:1px solid #f3e4d4;border-radius:12px;padding:14px;text-align:center;">${otp}</div>
+          <p style="margin:16px 0 0;color:#8b6b58;font-size:12px;">Valid for 5 minutes. Never share this code with anyone.</p>
+        </div>`,
+      });
+    } catch (smtpErr) {
+      const msg =
+        smtpErr instanceof Error ? smtpErr.message : "SMTP delivery failed";
+      console.error(`[PayShakti SMTP OTP] Error: ${msg}`);
+      throw new HttpError(502, `Email OTP SMTP failed: ${msg}`);
+    }
+
+    return { provider: "email_smtp", channel: "email" };
   }
 
   if (config.smsProvider === "whatsapp_meta") {

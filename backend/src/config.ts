@@ -9,7 +9,8 @@ export type SmsProvider =
   | "msg91"
   | "whatsapp_meta"
   | "whatsapp_twilio"
-  | "email_resend";
+  | "email_resend"
+  | "email_smtp";
 
 export type PaymentMode = "sandbox" | "razorpay";
 export type CryptoMode = "testnet" | "mainnet";
@@ -109,6 +110,7 @@ function resolveSmsProvider(raw: string | undefined): SmsProvider {
     value === "whatsapp_meta" ||
     value === "whatsapp_twilio" ||
     value === "email_resend" ||
+    value === "email_smtp" ||
     value === "dev"
   ) {
     return value;
@@ -179,6 +181,12 @@ export const config = {
   emailFrom: (
     process.env.EMAIL_FROM || "PayShakti <onboarding@resend.dev>"
   ).trim(),
+  // Gmail / Generic SMTP Email OTP (free up to 500 emails/day to ANY inbox, no domain needed)
+  smtpHost: (process.env.SMTP_HOST || "smtp.gmail.com").trim(),
+  smtpPort: resolvePort(process.env.SMTP_PORT || "465"),
+  smtpSecure: (process.env.SMTP_SECURE || "true").trim().toLowerCase() !== "false",
+  smtpUser: (process.env.SMTP_USER || "").trim(),
+  smtpPass: (process.env.SMTP_PASS || "").replace(/\s+/g, "").trim(),
   // Razorpay live/test payment gateway
   razorpayKeyId: (process.env.RAZORPAY_KEY_ID || "").trim(),
   razorpayKeySecret: (process.env.RAZORPAY_KEY_SECRET || "").trim(),

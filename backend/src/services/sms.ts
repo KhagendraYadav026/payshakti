@@ -1,4 +1,5 @@
 import { config, type SmsProvider } from "../config.js";
+import { HttpError } from "../security.js";
 
 export type OtpPurpose = "login" | "register" | "reset";
 export type OtpChannel = "dev" | "sms" | "whatsapp" | "email";
@@ -47,13 +48,17 @@ export async function sendOtpSms(
 
   if (config.smsProvider === "email_resend") {
     if (!config.resendApiKey) {
-      throw new Error(
-        "Email OTP selected (SMS_PROVIDER=email_resend), but RESEND_API_KEY is missing in environment variables."
+      throw new HttpError(
+        503,
+        "Email OTP is not configured yet: RESEND_API_KEY is missing in Render Environment."
       );
     }
     const recipient = (email || "").trim();
     if (!recipient || !recipient.includes("@")) {
-      throw new Error("Please enter a valid email address to receive your OTP.");
+      throw new HttpError(
+        400,
+        "Please enter a valid email address to receive your OTP."
+      );
     }
 
     const label =
@@ -85,8 +90,17 @@ export async function sendOtpSms(
 
     if (!response.ok) {
       const errorText = await response.text().catch(() => "");
-      throw new Error(
-        `Resend Email API failed (${response.status}): ${errorText || response.statusText}`
+      let detail = errorText || response.statusText;
+      try {
+        const parsed = JSON.parse(errorText) as { message?: string; name?: string };
+        if (parsed?.message) detail = parsed.message;
+      } catch {
+        // keep raw text
+      }
+      console.error(`[PayShakti Email OTP] Resend HTTP ${response.status}: ${detail}`);
+      throw new HttpError(
+        response.status >= 400 && response.status < 500 ? 400 : 502,
+        `Email OTP failed (${response.status}): ${detail}`
       );
     }
 

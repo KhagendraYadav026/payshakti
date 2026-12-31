@@ -10,7 +10,8 @@ export type SmsProvider =
   | "whatsapp_meta"
   | "whatsapp_twilio"
   | "email_resend"
-  | "email_smtp";
+  | "email_smtp"
+  | "email_brevo";
 
 export type PaymentMode = "sandbox" | "razorpay";
 export type CryptoMode = "testnet" | "mainnet";
@@ -111,6 +112,7 @@ function resolveSmsProvider(raw: string | undefined): SmsProvider {
     value === "whatsapp_twilio" ||
     value === "email_resend" ||
     value === "email_smtp" ||
+    value === "email_brevo" ||
     value === "dev"
   ) {
     return value;
@@ -181,12 +183,15 @@ export const config = {
   emailFrom: (
     process.env.EMAIL_FROM || "PayShakti <onboarding@resend.dev>"
   ).trim(),
-  // Gmail / Generic SMTP Email OTP (free up to 500 emails/day to ANY inbox, no domain needed)
+  // Gmail / Generic SMTP Email OTP (free up to 500 emails/day; note Render Free blocks ports 465/587)
   smtpHost: (process.env.SMTP_HOST || "smtp.gmail.com").trim(),
   smtpPort: resolvePort(process.env.SMTP_PORT || "465"),
   smtpSecure: (process.env.SMTP_SECURE || "true").trim().toLowerCase() !== "false",
   smtpUser: (process.env.SMTP_USER || "").trim(),
   smtpPass: (process.env.SMTP_PASS || "").replace(/\s+/g, "").trim(),
+  // Brevo HTTP Email API (FREE 300/day to ANY email, NO domain needed, works on Render HTTPS port 443!)
+  brevoApiKey: (process.env.BREVO_API_KEY || "").trim(),
+  brevoSenderEmail: (process.env.BREVO_SENDER_EMAIL || "").trim(),
   // Razorpay live/test payment gateway
   razorpayKeyId: (process.env.RAZORPAY_KEY_ID || "").trim(),
   razorpayKeySecret: (process.env.RAZORPAY_KEY_SECRET || "").trim(),

@@ -160,6 +160,9 @@ export const config = {
   whatsappPhoneNumberId: (process.env.WHATSAPP_PHONE_NUMBER_ID || "").trim(),
   whatsappTemplateName: (process.env.WHATSAPP_TEMPLATE_NAME || "").trim(),
   whatsappTemplateLang: (process.env.WHATSAPP_TEMPLATE_LANG || "en_US").trim(),
+  whatsappTemplateHasButton:
+    (process.env.WHATSAPP_TEMPLATE_HAS_BUTTON || "false").trim().toLowerCase() ===
+    "true",
   whatsappApiVersion: (process.env.WHATSAPP_API_VERSION || "v21.0").trim(),
   // Twilio SMS & WhatsApp
   twilioAccountSid: (process.env.TWILIO_ACCOUNT_SID || "").trim(),

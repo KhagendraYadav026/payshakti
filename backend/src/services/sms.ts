@@ -53,6 +53,21 @@ export async function sendOtpSms(
       config.whatsappApiVersion
     )}/${encodeURIComponent(config.whatsappPhoneNumberId)}/messages`;
 
+    const templateComponents: Array<Record<string, unknown>> = [
+      {
+        type: "body",
+        parameters: [{ type: "text", text: otp }],
+      },
+    ];
+    if (config.whatsappTemplateHasButton) {
+      templateComponents.push({
+        type: "button",
+        sub_type: "url",
+        index: "0",
+        parameters: [{ type: "text", text: otp }],
+      });
+    }
+
     const payload = config.whatsappTemplateName
       ? {
           messaging_product: "whatsapp",
@@ -61,18 +76,7 @@ export async function sendOtpSms(
           template: {
             name: config.whatsappTemplateName,
             language: { code: config.whatsappTemplateLang },
-            components: [
-              {
-                type: "body",
-                parameters: [{ type: "text", text: otp }],
-              },
-              {
-                type: "button",
-                sub_type: "url",
-                index: "0",
-                parameters: [{ type: "text", text: otp }],
-              },
-            ],
+            components: templateComponents,
           },
         }
       : {

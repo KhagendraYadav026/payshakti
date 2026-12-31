@@ -67,7 +67,7 @@ export function rateLimit(options: RateLimitOptions) {
   return (req: Request, res: Response, next: NextFunction): void => {
     const now = Date.now();
     const cutoff = now - windowMs;
-    const key = `${req.ip || "unknown"}:${req.baseUrl}${req.path}`;
+    const key = `${req.userId || req.ip || "unknown"}:${req.baseUrl}${req.path}`;
 
     const existing = hits.get(key) || [];
     const recent = existing.filter((ts) => ts > cutoff);

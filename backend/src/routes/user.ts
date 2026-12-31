@@ -8,7 +8,7 @@ import {
   getUserById,
   runInTransaction,
 } from "../db.js";
-import { requireAuth } from "../middleware/auth.js";
+import { rateLimit, requireAuth } from "../middleware/auth.js";
 import { hashSecret, HttpError, verifySecret } from "../security.js";
 
 const updateProfileSchema = z.object({
@@ -89,8 +89,15 @@ userRouter.patch(
   }
 );
 
+const pinRateLimit = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  message: "Too many PIN attempts. Please wait 15 minutes before trying again.",
+});
+
 userRouter.post(
   "/pin/set",
+  pinRateLimit,
   (req: Request, res: Response, next: NextFunction) => {
     try {
       const parsed = setPinSchema.parse(req.body);
@@ -124,6 +131,7 @@ userRouter.post(
 
 userRouter.post(
   "/pin/verify",
+  pinRateLimit,
   (req: Request, res: Response, next: NextFunction) => {
     try {
       const parsed = verifyPinSchema.parse(req.body);
